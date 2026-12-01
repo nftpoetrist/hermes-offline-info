@@ -1,0 +1,26 @@
+name: offline-info
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Search and read the GNU Info manuals on this machine (coreutils, grep, sed, bash, make, Emacs ... as installed in /usr/share/info)
+author: nftpoetrist
+license: MIT
+homepage: https://github.com/nftpoetrist/hermes-offline-info
+tags: [info, texinfo, documentation, gnu, offline, reference]
+requires_hermes: ">=0.23.4"
+provides_tools:
+  - info_list
+  - info_search
+  - info_read
+config_schema:
+  paths:
+    type: list
+    default: []
+    description: >-
+      Info files (name.info, compressed or not, or any subfile of a split manual) or folders holding them,
+      such as /usr/share/info (scanned with their direct subfolders). Each manual's id is its file name
+      without .info and the compression suffix.
+  max_chars:
+    type: int
+    default: 12000
+    description: Characters of node text info_read returns per call (1000-100000); longer nodes are read in parts.
